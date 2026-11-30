@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>pwn-broker: keeps a box's targets, notes, creds and tools in order</title>
-<meta name="description" content="Keeps HackTheBox targets, notes, creds and tools in order">
+<title>pwn-broker — Keeps HackTheBox targets, notes, creds, and tools in order</title>
+<meta name="description" content="Keeps HackTheBox targets, notes, creds, and tools in order">
 <link rel="canonical" href="https://real-fruit-snacks.github.io/pwn-broker/">
-<meta property="og:title" content="pwn-broker">
-<meta property="og:description" content="Keeps HackTheBox targets, notes, creds and tools in order">
+<meta property="og:title" content="pwn-broker — Keeps HackTheBox targets, notes, creds, and tools in order">
+<meta property="og:description" content="Keeps HackTheBox targets, notes, creds, and tools in order">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://real-fruit-snacks.github.io/pwn-broker/">
 <meta property="og:image" content="https://real-fruit-snacks.github.io/pwn-broker/assets/cover-dark.png">
@@ -40,6 +40,32 @@
 <link rel="stylesheet" href="rfs.css">
 <link rel="stylesheet" href="rfs-components.css">
 <link rel="stylesheet" href="styles.css">
+<!-- rfs:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "pwn-broker",
+  "description": "Keeps HackTheBox targets, notes, creds, and tools in order",
+  "url": "https://real-fruit-snacks.github.io/pwn-broker/",
+  "sameAs": "https://github.com/Real-Fruit-Snacks/pwn-broker",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Kali Linux",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Real-Fruit-Snacks",
+    "url": "https://github.com/Real-Fruit-Snacks"
+  }
+}
+</script>
+<!-- /rfs:jsonld -->
 </head>
 <body class="rfs-shell is-broker">
 <a class="rfs-skip" href="#install">Skip to the install line</a>
@@ -81,7 +107,7 @@
     <div class="hero">
         <div>
             <h1 class="title" id="top-h">pwn-broker</h1>
-            <p class="lead">Keeps HackTheBox targets, notes, creds and tools in order</p>
+            <p class="lead">Keeps HackTheBox targets, notes, creds, and tools in order</p>
             <p class="sub">I launch it when I start a Hack The Box machine. It asks a few questions, builds the workspace, opens my notes in vim, and stays open as a prompt for the whole session. When the box is done it packs everything into one archive.</p>
             <ol class="ck steps" id="box-ck" aria-label="A box, start to finish">
                 <li id="install" data-state="todo"><span class="box" aria-hidden="true"></span><span class="ch">Install</span><span class="ld" aria-hidden="true"></span><span class="rs">Run once</span>
