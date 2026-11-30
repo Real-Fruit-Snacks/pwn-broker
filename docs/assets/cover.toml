@@ -1,5 +1,5 @@
 name        = "pwn-broker"
-description = "Keeps a box's targets, notes, creds, and tools in order"
+description = "Keeps HackTheBox targets, notes, creds, and tools in order"
 
 [panel]
 kind  = "terminal"

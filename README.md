@@ -1,6 +1,6 @@
 # pwn-broker
 
-Keeps a box's targets, notes, creds and tools in order
+Keeps HackTheBox targets, notes, creds and tools in order
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
