@@ -1,6 +1,6 @@
 # pwn-broker
 
-Keeps HackTheBox targets, notes, creds and tools in order
+Keeps HackTheBox targets, notes, creds, and tools in order
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
@@ -24,7 +24,8 @@ Then open a new terminal and run `pwn-broker new`. It asks for the box and its f
 - [Walkthrough, Features, Configuration & Known Issues](docs/USAGE.md)
 - [Full Command Guide](docs/guide.md) · [Tested Record & Limits](docs/tested.md)
 - [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [Issues](https://github.com/Real-Fruit-Snacks/pwn-broker/issues): questions and bug reports
 
 ## License
 
-[MIT](LICENSE)
+Free to use, modify, and share under the [MIT License](LICENSE).
