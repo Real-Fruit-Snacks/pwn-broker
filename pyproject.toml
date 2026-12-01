@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pwn-broker"
-version = "0.1.16"
+version = "0.1.17"
 description = "Keeps HackTheBox targets, notes, creds, and tools in order"
 readme = "README.md"
 license = { text = "MIT" }
