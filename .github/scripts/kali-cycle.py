@@ -67,7 +67,7 @@ PY_TOOL, PY_VERSION, PY_BUILD = "hello-py", "1.0.0", 1
 PY_LINE = "hello-py-py 1.0"
 RUNTIME, RUNTIME_VERSION, RUNTIME_BUILD = "python-3.13", "3.13.18", 1  # toolkit.make_runtime
 # pwn-shop's published report package, served from the folder index on the runtime above
-REPORT, REPORT_VERSION, REPORT_BUILD = "report", "0.1.1", 1
+REPORT, REPORT_VERSION, REPORT_BUILD = "report", "0.1.2", 1
 REPORT_COMMAND = "pwn-report"
 TOOLS = OPT / "tools"
 TOOL_LOG = HOME / "pwn-broker" / "tools.log"  # paths.AppPaths.tool_log: home / "tools.log"
@@ -1391,7 +1391,7 @@ def step_report_tool(s: State) -> None:
 def report_built(folder: Path) -> None:
     """The report finish built: pwn-report's files, and its SHA256SUMS holds."""
     names = sorted(p.name for p in folder.iterdir()) if folder.is_dir() else []
-    check({"report.md", "report.json", "report.toml", "SHA256SUMS"} <= set(names), f"{folder} holds the report", repr(names))
+    check({"report.md", "report.html", "report.json", "report.toml", "SHA256SUMS"} <= set(names), f"{folder} holds the report", repr(names))
     sums = (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines() if "SHA256SUMS" in names else []
     rows = [line.split("  ", 1) for line in sums]
     wrong = [

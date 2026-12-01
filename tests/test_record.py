@@ -633,6 +633,17 @@ def test_a_text_copy_alone_takes_the_name(tmp_path):
     assert cast_path(tmp_path, START) == tmp_path / "2026-11-14_1432-2.cast"
 
 
+@pytest.mark.parametrize("suffix", [".cast", ".txt"])
+def test_a_broken_link_takes_the_name(tmp_path, suffix):
+    # a link to nothing is not a file that exists, but asciinema would write through it, and the
+    # text copy beside it would be refused
+    try:
+        os.symlink(tmp_path / "gone", tmp_path / f"2026-11-14_1432{suffix}")
+    except (OSError, NotImplementedError) as exc:
+        pytest.skip(f"no symbolic links here: {exc}")
+    assert cast_path(tmp_path, START) == tmp_path / "2026-11-14_1432-2.cast"
+
+
 def test_two_windows_in_one_minute_get_two_files(make_env, opened, dc01, asciinema):
     assert record.run(make_env(), []) == 0
     asciinema.clock.now = START

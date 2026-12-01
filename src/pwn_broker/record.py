@@ -52,10 +52,11 @@ class Env:
 
 
 def cast_path(folder: Path, now: datetime) -> Path:
-    """`<YYYY-MM-DD_HHMM>.cast` in `folder`, numbered from -2 while that name or its text is taken."""
+    """`<YYYY-MM-DD_HHMM>.cast` in `folder`, numbered from -2 while that name or its text is taken,
+    by a file or by anything else there, a link to nothing included."""
     stem = now.strftime("%Y-%m-%d_%H%M")
     name, n = stem, 1
-    while (folder / f"{name}.cast").exists() or (folder / f"{name}.txt").exists():
+    while os.path.lexists(folder / f"{name}.cast") or os.path.lexists(folder / f"{name}.txt"):
         n += 1
         name = f"{stem}-{n}"
     return folder / f"{name}.cast"

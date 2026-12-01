@@ -127,6 +127,8 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
     transition: top .15s ease;
 }
 .rfs-skip:focus { top: .75rem; }
+/* the link rule turns a link's text orange under the pointer; on the skip link's orange it would vanish */
+.rfs-skip:hover { color: var(--rfs-on-primary); }
 
 .wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
