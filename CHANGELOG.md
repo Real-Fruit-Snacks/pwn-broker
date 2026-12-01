@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.17 (unreleased)
+
+Fixed: a new recording could take a name a link to nothing already held. The name was checked with `exists()`, which says no for a link whose target is gone, so asciinema would have written through the link, and the text copy beside it would have been refused. A name held by anything at all, a broken link included, now moves the recording on to `-2`.
+
+Changed: the guide and the page say that a report holds `report.html`, which pwn-report writes from 0.1.2, and the Kali job installs pwn-shop's `report` 0.1.2 and checks that `finish` wrote the page.
+
 ## v0.1.16
 
 Fixed: a value typed into a playbook's run block was part of a vim command. The block's lines, which pwn-playbooks writes, are `:s` commands, and `@q` typed them into vim as keys: a `/` in a value ended the replacement and vim ran what followed it, so `x/|!touch /tmp/x|/` over a `<Replace>` ran `touch`, and `&`, `~` and `\` each changed what went in. The docs said to escape them; nothing stopped it. In the note's vim, `@` now takes a register that holds a run block for itself: it reads the block's lines as what they say, never runs them, and puts each value in as the text it is, whatever characters it holds. A value needs no backslashes any more, and one typed is kept, so `\/` now puts `\/` in. A block with a line that is not its own, which is what a value of two lines leaves, fills nothing in and says which line. Every other register runs as before, and the keys are the same: `ca>`, `V}`, `"qy`, `@q`. The playbooks are as published; all 122 run blocks of playbooks 2026.11.27.1 are read.
