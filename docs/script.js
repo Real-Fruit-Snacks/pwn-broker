@@ -43,8 +43,7 @@ var Handbook = (function () {
         var cs = document.querySelector('meta[name="color-scheme"]');
         if (cs) cs.content = light ? 'light' : 'dark';
         if (toggle) {
-            toggle.setAttribute('aria-pressed', String(light));
-            toggle.setAttribute('aria-label', light ? 'Switch to LX 263 dark theme' : 'Switch to LX 512 light theme');
+            toggle.title = light ? 'Switch to LX 263 dark theme' : 'Switch to LX 512 light theme';
         }
     }
     function applyTheme(next) {
