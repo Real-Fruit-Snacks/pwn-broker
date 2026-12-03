@@ -473,6 +473,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
     .tabs li { flex: 1 1 auto; min-width: 0; }
     .tabs a { min-width: 0; width: 100%; align-items: center; text-align: center; padding: .5rem .3rem; font-size: clamp(.78rem, 3.6vw, .92rem); letter-spacing: .02em; }
     .tabs a small { display: none; }
+    .is-report .card.first { border-top-right-radius: 0; }
     .card.first::before { inset: 10px -6px -6px 10px; }
     .ck > li { grid-template-columns: 1.4rem auto minmax(.75rem, 1fr) auto; column-gap: .5rem; }
     .ck .ch { font-size: .84rem; }
