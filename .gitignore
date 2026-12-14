@@ -3,3 +3,7 @@ __pycache__/
 dist/
 .pytest_cache/
 .cache/
+
+# Local maintainer instructions
+AGENTS.md
+AGENTS.override.md

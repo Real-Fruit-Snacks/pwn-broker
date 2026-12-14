@@ -1,2 +1,1 @@
-fonttools==4.66.1
-brotli==1.2.1
+# The small-screen artwork generator uses the Python standard library only.

@@ -30,5 +30,5 @@ Canonical tokens load from `rfs.css` and `rfs-components.css` (`rfs-brand` `v2.1
 ## Typography & Assets
 
 - Self-hosted variable WOFF2 only (`Big Shoulders Stencil`, `Albert Sans`, `Azeret Mono`, `OFL.txt`) — zero external CDNs.
-- README panels (`docs/assets/panel-{dark,light}.svg`) are generated deterministically by `docs/art/make-panel.py` from `docs/fonts/azeret-mono-latin.woff2` using Cyclorama Dawn `v2.1.0` inks.
+- On screens up to 640 px wide the README uses compact panels. The two cover SVGs supply the shapes and outlined lettering. The artwork generator in `docs/art/make-panel.py` creates both panels without network access or external fonts.
 - Shared base of `docs/styles.css` and `docs/script.js` stays identical across all four `pwn-*` repos up to the `this page` marker.

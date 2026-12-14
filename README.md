@@ -3,8 +3,10 @@
 Keeps HackTheBox targets, notes, creds, and tools in order
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
-  <img alt="A pwn-broker session beside the box's folder. pwn-broker new creates target dc01 and box forest, and the folder 2026-11-14_htb_forest appears with box.toml, notes.md, creds.toml, lists/ and targets/dc01/; cred add at the forest/dc01 prompt saves a credential and svc-alfresco and s3rvice appear in the lists; finish writes 2026-11-14_htb_forest.finished.tar.gz to wrapped/" src="docs/assets/panel-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/assets/panel-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.svg">
+  <img src="docs/assets/cover-light.svg" alt="Pwn Broker. A folded map echoes the mountain ridges beside the lake." width="100%">
 </picture>
 
 ```sh
@@ -25,6 +27,15 @@ Then open a new terminal and run `pwn-broker new`. It asks for the box and its f
 - [Full Command Guide](docs/guide.md) · [Tested Record & Limits](docs/tested.md)
 - [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 - [Issues](https://github.com/Real-Fruit-Snacks/pwn-broker/issues): questions and bug reports
+
+## Reporting an issue
+
+Keep personal details and private system names out of public reports.
+Check screenshots for account details before sharing them.
+Use the [security policy](SECURITY.md) for sensitive reports.
+
+For layout problems, include the operating system, browser and display scale.
+A screenshot with sample data is usually enough.
 
 ## License
 
