@@ -1,23 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="pwn-broker">
   <defs>
-    <linearGradient id="cyc-h" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#133954"/>
-      <stop offset="44%" stop-color="#1F547A"/>
-      <stop offset="76%" stop-color="#CC5016"/>
-      <stop offset="100%" stop-color="#F06E2B"/>
+    <linearGradient id="app-ico-cyc-rise" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#050507" />
+      <stop offset=".52" stop-color="#050507" />
+      <stop offset="1" stop-color="#245D85" stop-opacity=".24" />
     </linearGradient>
-    <linearGradient id="cyc-f" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.07"/>
-      <stop offset="76%" stop-color="#FFFFFF" stop-opacity="0.54"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>
-    </linearGradient>
-    <mask id="cyc-m" maskContentUnits="objectBoundingBox">
-      <rect width="1" height="1" fill="url(#cyc-f)"/>
-    </mask>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#050507"/>
-  <rect width="64" height="64" rx="14" fill="url(#cyc-h)" opacity="0.78" mask="url(#cyc-m)"/>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.25"/>
-  <g fill="none" stroke-linecap="square" stroke-linejoin="miter"><rect x="11" y="13" width="42" height="38" rx="2.5" stroke="#F4F5F8" stroke-width="3.8"/><path stroke="#F4F5F8" stroke-width="3.6" d="M28 13V51 M28 32H53"/><rect x="16" y="18" width="7.2" height="28" fill="#74B8E8"/><rect x="33" y="18" width="15" height="9" fill="#F06E2B"/></g>
+  <rect width="64" height="64" rx="14" fill="#050507" />
+  <rect width="64" height="64" rx="14" fill="url(#app-ico-cyc-rise)" opacity=".72" />
+  <rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#374653" stroke-width="1.25" />
+  <g id="app-sym-pwn-broker">
+    <path fill="#74B8E8" d="M10 17 23 10V45L10 52Z"/>
+    <path fill="#245D85" d="M10 34 23 28V45L10 52Z"/>
+    <path fill="#F5F7F9" d="M27 10 38 16V54L27 48Z"/>
+    <path fill="#74B8E8" d="M27 31 38 37V54L27 48Z"/>
+    <path fill="#F06E2B" d="M42 16 54 10V48L42 54Z"/>
+    <path fill="#FFC578" d="M42 16 54 10V25L42 31Z"/>
+  </g>
 </svg>
