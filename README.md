@@ -6,7 +6,7 @@ Keeps HackTheBox targets, notes, creds, and tools in order
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
   <source media="(max-width: 640px)" srcset="docs/assets/panel-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.svg">
-  <img src="docs/assets/cover-light.svg" alt="Pwn Broker. A folded map echoes the mountain ridges beside the lake." width="100%">
+  <img src="docs/assets/cover-light.svg" alt="Pwn Broker. A brass compass rests on a folded map with an orange trail through the mountains." width="100%">
 </picture>
 
 ```sh
