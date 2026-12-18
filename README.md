@@ -20,6 +20,12 @@ Then open a new terminal and run `pwn-broker new`. It asks for the box and its f
 - **Isolated tools, playbooks & reports:** Installs pinned packages from [pwn-shop](https://github.com/Real-Fruit-Snacks/pwn-shop) (with their own Python runtime), [pwn-playbooks](https://github.com/Real-Fruit-Snacks/pwn-playbooks) (`:Pb <name>`), and [pwn-report](https://github.com/Real-Fruit-Snacks/pwn-report), then removes tools cleanly at `finish`.
 - **Clean wrap-up:** `finish` archives the box to `~/pwn-broker/wrapped/<box>.finished.tar.gz`, removes its `/etc/hosts` lines, and optionally writes a private evidence report; `import` reopens any archive.
 
+## Pwn handbook
+
+**Broker** · [Term](https://real-fruit-snacks.github.io/pwn-term/) · [Shop](https://real-fruit-snacks.github.io/pwn-shop/) · [Playbooks](https://real-fruit-snacks.github.io/pwn-playbooks/) · [Report](https://real-fruit-snacks.github.io/pwn-report/)
+
+Use [pwn-term](https://real-fruit-snacks.github.io/pwn-term/#downloads) as a separate desktop terminal for Windows or Linux.
+
 ## Documentation
 
 - [Project Page (pwn handbook)](https://real-fruit-snacks.github.io/pwn-broker/)

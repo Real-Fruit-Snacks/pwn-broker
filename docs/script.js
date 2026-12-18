@@ -1,11 +1,76 @@
-// The pwn handbook (Cyclorama Dawn v2.1.0): pwn-broker, pwn-shop, pwn-playbooks and pwn-report share
-// this script word for word up to "this page". Dark (LX 263) default; Light (LX 512) opt-in toggle
-// with radial View Transition and cross-tab rfs-theme / color-scheme storage sync.
+// Pwn handbook. The five projects share one theme preference and menu.
+(() => {
+    "use strict";
+    const root = document.documentElement;
+    const toggle = document.querySelector(".pwn-mode");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    function setTheme(value) {
+        const light = value === "light" || value === "dayshift";
+        const theme = light ? "light" : "dark";
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="color-scheme"]').content = theme;
+        document.querySelector('meta[name="theme-color"]').content = light ? "#F5F7F9" : "#050507";
+        toggle.setAttribute("aria-pressed", String(light));
+        toggle.title = light ? "Switch to dark mode" : "Switch to light mode";
+    }
+    function restoreTheme() {
+        try {
+            setTheme(localStorage.getItem("rfs-theme") || localStorage.getItem("color-scheme"));
+        } catch {
+            setTheme(root.dataset.theme);
+        }
+    }
+    restoreTheme();
+    toggle.hidden = false;
+    addEventListener("storage", event => {
+        if (event.key === null || event.key === "rfs-theme" || event.key === "color-scheme") restoreTheme();
+    });
+    addEventListener("pageshow", event => { if (event.persisted) restoreTheme(); });
+    toggle.addEventListener("click", () => {
+        const change = () => {
+            setTheme(root.dataset.theme === "light" ? "dark" : "light");
+            try {
+                localStorage.setItem("rfs-theme", root.dataset.theme);
+                localStorage.setItem("color-scheme", root.dataset.theme);
+            } catch { /* The page also works with storage blocked. */ }
+        };
+        if (reduced.matches || !document.startViewTransition) return change();
+        const bounds = toggle.getBoundingClientRect();
+        const x = bounds.left + bounds.width / 2, y = bounds.top + bounds.height / 2;
+        const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 1;
+        const transition = document.startViewTransition(change);
+        const reveal = transition.ready.then(() => root.animate(
+            { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radius + "px at " + x + "px " + y + "px)"] },
+            { duration: 520, easing: "cubic-bezier(.22,.61,.36,1)", pseudoElement: "::view-transition-new(root)" }
+        ));
+        Promise.allSettled([reveal, transition.updateCallbackDone, transition.finished]);
+    });
+    const menu = document.querySelector(".pwn-menu");
+    if (!menu) return;
+    const links = document.getElementById(menu.getAttribute("aria-controls"));
+    menu.hidden = false;
+    const close = () => menu.setAttribute("aria-expanded", "false");
+    menu.addEventListener("click", () => {
+        menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    links.addEventListener("click", close);
+    matchMedia("(max-width: 49em)").addEventListener("change", close);
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+            close();
+            menu.focus();
+        }
+    });
+    for (const type of ["click", "focusin"]) {
+        document.addEventListener(type, event => {
+            if (!links.contains(event.target) && !menu.contains(event.target)) close();
+        });
+    }
+})();
+
 var Handbook = (function () {
-    var root = document.documentElement;
     var still = matchMedia('(prefers-reduced-motion: reduce)');
     var $$ = function (sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); };
-    var toggle = document.getElementById('theme');
     var toastEl = document.getElementById('rfs-toast');
     var toastTimer = null;
 
@@ -33,51 +98,6 @@ var Handbook = (function () {
             } catch (e) { toastEl.hidden = true; }
         }, 2400);
     }
-
-    // ---- theme: LX 263 dark explicit default; LX 512 light opt-in; rfs-theme + color-scheme shared across RFS ----
-    function isLight() { return root.dataset.theme === 'light'; }
-    function syncMeta() {
-        var light = isLight();
-        var mc = document.querySelector('meta[name="theme-color"]');
-        if (mc) mc.content = light ? '#F5F7F9' : '#050507';
-        var cs = document.querySelector('meta[name="color-scheme"]');
-        if (cs) cs.content = light ? 'light' : 'dark';
-        if (toggle) {
-            toggle.title = light ? 'Switch to LX 263 dark theme' : 'Switch to LX 512 light theme';
-        }
-    }
-    function applyTheme(next) {
-        if (next === 'light' || next === 'dayshift') root.dataset.theme = 'light';
-        else delete root.dataset.theme;
-        syncMeta();
-    }
-    if (toggle) {
-        toggle.addEventListener('click', function () {
-            var next = isLight() ? 'dark' : 'light';
-            var commit = function () {
-                applyTheme(next);
-                try {
-                    localStorage.setItem('rfs-theme', next);
-                    localStorage.setItem('color-scheme', next);
-                } catch (e) {}
-            };
-            if (!document.startViewTransition || still.matches) return commit();
-            var r = toggle.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-            var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-            var transition = document.startViewTransition(commit);
-            var animated = transition.ready.then(function () {
-                root.animate(
-                    { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
-                    { duration: 520, easing: 'cubic-bezier(.22, .61, .36, 1)', pseudoElement: '::view-transition-new(root)' }
-                );
-            });
-            Promise.allSettled([animated, transition.updateCallbackDone, transition.finished]);
-        });
-    }
-    window.addEventListener('storage', function (ev) {
-        if (ev.key === 'rfs-theme' || ev.key === 'color-scheme') applyTheme(ev.newValue);
-    });
-    syncMeta();
 
     // ---- copy ----
     $$('[data-copy]').forEach(function (b) {

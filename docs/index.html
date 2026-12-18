@@ -71,47 +71,60 @@
 <!-- /rfs:jsonld -->
 </head>
 <body class="rfs-shell is-broker">
-<a class="rfs-skip" href="#install">Skip to the install line</a>
+<a class="rfs-skip" href="#main" tabindex="0">Skip to content</a>
 
-<header class="rfs-shell-header top">
-    <div class="wrap top-inner">
-        <a class="brand" href="./" aria-label="pwn-broker, top of the page">
-            <img class="brand-tile" src="icon.svg" alt="" width="28" height="28">
-            <span class="brand-text">PWN-BROKER</span>
+<header class="rfs-shell-header pwn-top">
+    <div class="pwn-bar">
+        <a class="pwn-product" href="#handbook" aria-label="pwn-broker, back to top">
+            <img src="icon.svg" width="38" height="38" alt="">pwn-broker
         </a>
-        <nav class="top-nav" aria-label="Links">
+        <button type="button" class="pwn-key pwn-menu" aria-label="Page menu" aria-controls="page-links" aria-expanded="false" hidden>
+            <svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-menu"></use></svg><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-close"></use></svg>
+        </button>
+        <nav class="pwn-links" id="page-links" aria-label="On this page">
             <a href="#what">What it does</a>
             <a href="#note">The note</a>
-            <a href="https://github.com/Real-Fruit-Snacks/pwn-broker">GitHub</a>
+            <a href="https://github.com/Real-Fruit-Snacks/pwn-broker">GitHub <svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-arrow-up-right"></use></svg></a>
         </nav>
-        <button class="theme-btn" type="button" id="theme" title="Switch to LX 512 light theme">
-            <span class="theme-dot" aria-hidden="true"></span>
-            <span class="sr-only">Theme: </span>
-            <span class="t-dark">LX 263 DARK</span>
-            <span class="t-light">LX 512 LIGHT</span>
+        <button type="button" class="pwn-key pwn-mode" aria-label="Light mode" aria-pressed="false" hidden>
+            <svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-sun"></use></svg><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-moon"></use></svg>
         </button>
     </div>
 </header>
 
 <div class="rfs-scroll-region page-scroll" id="page-scroll">
-<div class="wrap tabbar">
-    <nav aria-label="The pwn set">
-        <ul class="tabs">
-            <li><a class="t-broker" href="./" aria-current="page">Broker<small>the box</small></a></li>
-            <li><a class="t-shop" href="https://real-fruit-snacks.github.io/pwn-shop/">Shop<small>its tools</small></a></li>
-            <li><a class="t-books" href="https://real-fruit-snacks.github.io/pwn-playbooks/">Playbooks<small>its notes</small></a></li>
-            <li><a class="t-report" href="https://real-fruit-snacks.github.io/pwn-report/">Report<small>its evidence</small></a></li>
-        </ul>
-    </nav>
-</div>
+<nav class="pwn-switch" id="handbook" aria-label="Pwn handbook">
+    <ul class="tabs">
+        <li><a class="t-broker" href="./" aria-current="page"><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-folder"></use></svg><span>Broker<small>Workspace</small></span></a></li>
+        <li><a class="t-term" href="https://real-fruit-snacks.github.io/pwn-term/"><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-terminal"></use></svg><span>Term<small>Terminal</small></span></a></li>
+        <li><a class="t-shop" href="https://real-fruit-snacks.github.io/pwn-shop/"><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-package"></use></svg><span>Shop<small>Packages</small></span></a></li>
+        <li><a class="t-books" href="https://real-fruit-snacks.github.io/pwn-playbooks/"><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-book"></use></svg><span>Playbooks<small>Templates</small></span></a></li>
+        <li><a class="t-report" href="https://real-fruit-snacks.github.io/pwn-report/"><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-file"></use></svg><span>Report<small>Evidence</small></span></a></li>
+    </ul>
+</nav>
 
-<main class="wrap stack">
-<section class="card first" aria-labelledby="top-h">
+<main id="main" tabindex="-1">
+<section class="pwn-intro" aria-labelledby="top-h">
+    <div class="pwn-opening">
+        <div class="pwn-copy">
+            <p class="pwn-overline">Real-Fruit-Snacks</p>
+            <h1 id="top-h">pwn-broker</h1>
+            <p class="pwn-summary">Keep your notes, files and session history in one workspace. Save the whole project as an archive when you finish.</p>
+            <div class="pwn-actions">
+                <a class="rfs-btn rfs-btn-beacon" href="#overview">Workspace guide <svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-arrow-right"></use></svg></a>
+                <a class="rfs-btn rfs-btn-outline" href="https://real-fruit-snacks.github.io/pwn-term/#downloads"><svg class="rfs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="rfs-icons.svg#rfs-i-download"></use></svg> Get pwn-term</a>
+            </div>
+            <p class="pwn-note">pwn-term is a separate desktop download for Windows and Linux.</p>
+        </div>
+        <div class="pwn-art" aria-hidden="true"></div>
+    </div>
+</section>
+<div class="wrap stack" id="overview" tabindex="-1">
+<section class="card first" aria-labelledby="overview-title">
     <p class="runhead"><b>pwn-broker 0.1.17</b><span>Kali Linux · x86_64 · glibc</span><span>MIT</span></p>
     <div class="hero">
         <div>
-            <h1 class="title" id="top-h">pwn-broker</h1>
-            <p class="lead">Keeps HackTheBox targets, notes, creds, and tools in order</p>
+            <h2 class="lead" id="overview-title">A workspace for each project</h2>
             <p class="sub">I launch it when I start a Hack The Box machine. It asks a few questions, builds the workspace, opens my notes in vim, and stays open as a prompt for the whole session. When the box is done it packs everything into one archive.</p>
             <ol class="ck steps" id="box-ck" aria-label="A box, start to finish">
                 <li id="install" data-state="todo"><span class="box" aria-hidden="true"></span><span class="ch">Install</span><span class="ld" aria-hidden="true"></span><span class="rs">Run once</span>
@@ -337,6 +350,7 @@ GetNPUsers.py htb.local/<span class="ph">&lt;DomainUser&gt;</span> -no-pass -dc-
         <li><code>finish</code> refuses while a window is recording for the box or one of its tools is running. Exit those first.</li>
     </ul>
 </section>
+</div>
 </main>
 
 <footer class="wrap foot">
