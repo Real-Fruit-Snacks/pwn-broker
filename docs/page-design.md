@@ -1,34 +1,22 @@
----
-name: The pwn handbook (Cyclorama Dawn v2.1.0)
-description: Unified Cyclorama Dawn v2.1.0 quick-reference handbook for pwn-broker, pwn-shop, pwn-playbooks, and pwn-report
-brand: Real-Fruit-Snacks/rfs-brand v2.1.0
----
+# Pwn handbook
 
-# Design: the pwn handbook (Cyclorama Dawn `v2.1.0`)
+[Broker](https://real-fruit-snacks.github.io/pwn-broker/), [Term](https://real-fruit-snacks.github.io/pwn-term/), [Shop](https://real-fruit-snacks.github.io/pwn-shop/), [Playbooks](https://real-fruit-snacks.github.io/pwn-playbooks/) and [Report](https://real-fruit-snacks.github.io/pwn-report/) share a navigation bar. Keep that order on every page and in each README. The current project has an orange underline and `aria-current="page"`.
 
-## Concept
+## Navigation
 
-`pwn-broker`, `pwn-shop`, `pwn-playbooks`, and `pwn-report` share one tabbed quick-reference handbook laid inside the Cyclorama Dawn `v2.1.0` shell. The top bar stays pinned outside the scroll viewport (`<body class="rfs-shell">` + `<div class="rfs-scroll-region">`) so the scrollbar never enters the header; below it, the four-tab bar joins flush to laminated checklist cards alongside an animated matte-dark cockpit display.
+- Put the product icon, project name, section links and theme control above the scroll area. The project name returns to the five guides.
+- Keep the five guide links visible on phones. Collapse the local section links into the page menu. Escape closes it and returns focus to the menu button.
+- Link to [Term downloads](https://real-fruit-snacks.github.io/pwn-term/#downloads) for the Windows and Linux desktop app. Term maintains its own release links.
+- Without JavaScript, keep the guide links and local navigation visible.
 
-## Tokens & Palette
+## Color and motion
 
-Canonical tokens load from `rfs.css` and `rfs-components.css` (`rfs-brand` `v2.1.0`). Dark (`LX 263`, `#050507`) is the explicit default; Light (`LX 512`, `#F5F7F9`) is an opt-in toggle synchronized across RFS tabs via `localStorage['rfs-theme']` with a radial View Transition.
+Use the [RFS brand manual](https://real-fruit-snacks.github.io/rfs-brand/) and the local copies of `rfs.css` and `rfs-components.css`. Start in dark mode. The theme control remembers a choice across the five guides on the same origin. Respect reduced motion and keep navigation usable when storage is unavailable.
 
-| Role | Dark (`LX 263`) | Light (`LX 512`) | Use |
-|---|---|---|---|
-| Ground (`--rfs-bg`) | `#050507` | `#F5F7F9` | Scroll canvas behind cards |
-| Card / Under-sheet | `#0D0E12` / `#161820` | `#FFFFFF` / `#E9EEF3` | Laminated checklist sheets & inactive tabs |
-| Display (`--display`) | `#07080B` | `#0D0E12` | Terminal & vim cockpit screen (dark in both themes) |
-| Live step (`--rfs-accent`) | `#FFC247` on `#050507` | `#FFC247` on `#050507` | Active checklist row & display cursor |
-| Fault / Limits (`--rfs-fault`) | `#FF5C6C` | `#B91C2E` | Signal Crimson unchecked/limits & failures |
-| Done (`--rfs-signal`) | `#3DDC97` | `#127247` | Completed checklist ticks & `[ok]` lines |
-| Tab: Broker | `#FF9254` | `#AD3D0A` | Maritime Beacon Orange |
-| Tab: Shop | `#3DDC97` | `#127247` | Signal Mint |
-| Tab: Playbooks | `#74B8E8` | `#164669` | Glacial Steel |
-| Tab: Report | `#FFC247` | `#885800` | Amber Evidence |
+Use Steel for the guide icons and Beacon Orange for the current project. Keep the underline visible in both themes so the active link does not depend on color alone.
 
-## Typography & Assets
+## Artwork and maintenance
 
-- Self-hosted variable WOFF2 only (`Big Shoulders Stencil`, `Albert Sans`, `Azeret Mono`, `OFL.txt`) — zero external CDNs.
-- On screens up to 640 px wide the README uses compact panels. The two cover SVGs supply the shapes and outlined lettering. The artwork generator in `docs/art/make-panel.py` creates both panels without network access or external fonts.
-- Shared base of `docs/styles.css` and `docs/script.js` stays identical across all four `pwn-*` repos up to the `this page` marker.
+Use the project’s own icon and cover illustration. Keep the title and actions in HTML. Serve Big Shoulders Stencil, Albert Sans and Azeret Mono locally with their licenses.
+
+The CSS and JavaScript sections headed `Pwn handbook` are shared by all five guides. Broker, Shop, Playbooks and Report also share the foundations before the `this page` marker. Check the five links in dark and light mode, at 320 px and at desktop width, whenever navigation changes.
