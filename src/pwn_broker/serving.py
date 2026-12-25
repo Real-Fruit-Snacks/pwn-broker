@@ -453,32 +453,35 @@ def upload_lines(os_name: str, base: str) -> list[str]:
 
 # The middle process starts the server in a session of its own, prints its ID and exits. The
 # prompt reaps the middle one at once; the server, left with no parent, is reaped by init when it
-# ends, so it never lingers as a zombie whose ID still looks alive to the checks.
+# ends, so it never lingers as a zombie whose ID still looks alive to the checks. Its standard
+# input, which it does not read, becomes the server's.
 LAUNCH = (
     "import subprocess, sys; fd = int(sys.argv[1]); out = open(sys.argv[2], 'ab'); "
-    "child = subprocess.Popen(sys.argv[3:], pass_fds=(fd,), stdin=subprocess.DEVNULL, stdout=out, "
+    "child = subprocess.Popen(sys.argv[3:], pass_fds=(fd,), stdout=out, "
     "stderr=out, cwd='/', start_new_session=True); print(child.pid)"
 )
 
 
-def spawn(argv: list[str], fd: int, log: Path) -> int:
-    """Start the server through a middle process; its process ID, or None when it did not start."""
+def spawn(argv: list[str], fd: int, log: Path, secret: str) -> int | None:
+    """Start the server through a middle process; its process ID, or None when it did not start.
+
+    The secret goes to its standard input: every user of the machine can read a command line."""
     done = subprocess.run(
         [sys.executable, "-I", "-c", LAUNCH, str(fd), str(log), *argv],
-        pass_fds=(fd,), stdin=subprocess.DEVNULL, capture_output=True, text=True, cwd="/", timeout=10,
+        pass_fds=(fd,), input=f"{secret}\n", capture_output=True, text=True, cwd="/", timeout=10,
         check=False,
     )  # fmt: skip
     text = done.stdout.strip()
     return int(text) if done.returncode == 0 and text.isdecimal() else None
 
 
-def child_argv(fd: int, log: Path, folder: Path, tools: Path, secret: str) -> list[str]:
+def child_argv(fd: int, log: Path, folder: Path, tools: Path) -> list[str]:
     # -I keeps the child from importing anything from its folder or the environment; the package's
     # own folder is put on the path by hand, for a checkout that is not installed
     here = str(Path(__file__).resolve().parent.parent)
     # with -c, sys.argv is ['-c', MODULE, ...]: the module's name only marks the process as the server
     code = f"import sys; sys.path.insert(0, {here!r}); import {MODULE} as s; s.main(sys.argv[2:])"
-    return [sys.executable, "-I", "-c", code, MODULE, str(fd), str(log), str(folder), str(tools), secret]
+    return [sys.executable, "-I", "-c", code, MODULE, str(fd), str(log), str(folder), str(tools)]
 
 
 def start(
@@ -489,7 +492,7 @@ def start(
     port: int,
     *,
     clock: Callable[[], datetime],
-    spawn: Callable[[list[str], int, Path], int | None] = spawn,
+    spawn: Callable[[list[str], int, Path, str], int | None] = spawn,
     alive: Callable[[int], bool] | None = None,
     started: Callable[[int], str | None] | None = None,
     sleep: Callable[[float], None] = time.sleep,
@@ -513,7 +516,7 @@ def start(
         with open(log, "a", encoding="utf-8") as fh:
             fh.write(f"{clock():%Y-%m-%d %H:%M:%S}  serving {url(address, port)} for {box.name}/{target.name}\n")
         os.chmod(log, 0o600)
-        pid = spawn(child_argv(sock.fileno(), log, folder, paths.upload, secret), sock.fileno(), log)
+        pid = spawn(child_argv(sock.fileno(), log, folder, paths.upload), sock.fileno(), log, secret)
     finally:
         # the server holds its own copy; this prompt never answers on it
         sock.close()
@@ -787,8 +790,20 @@ class _Server(ThreadingHTTPServer):
         self._log(f"{_stamp()}  {client_address[0]}  the connection ended early: {_shown(why)}")
 
 
+def _given_secret() -> str:
+    """The run's secret, which start sends on standard input; that is /dev/null from then on."""
+    secret = sys.stdin.readline().strip()
+    if not secret:
+        sys.exit("the server was given no secret")
+    null = os.open(os.devnull, os.O_RDONLY)
+    os.dup2(null, sys.stdin.fileno())
+    os.close(null)
+    return secret
+
+
 def main(argv: list[str]) -> None:
-    fd, log_file, folder, tools, secret = int(argv[0]), Path(argv[1]), Path(argv[2]), Path(argv[3]), argv[4]
+    fd, log_file, folder, tools = int(argv[0]), Path(argv[1]), Path(argv[2]), Path(argv[3])
+    secret = _given_secret()
     sock = socket.socket(fileno=fd)
     log = _logger(log_file)
     server = _Server(sock.getsockname()[:2], _handler(folder, tools, secret, log), log, bind_and_activate=False)
