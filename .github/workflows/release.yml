@@ -276,12 +276,33 @@ jobs:
           same "$file" "$RECORDED"
           same install.sh "$RECORDED_INSTALL_SH"
           same notes.md "$RECORDED_NOTES"
+      - name: No release has this tag yet
+        # gh release create --draft does not refuse a tag that has a release: a second run of the
+        # tag would make a second release beside the first and then edit one of the two. So any
+        # release with the tag stops the run here, a draft an unfinished run left included. The
+        # releases are listed, a page at a time, because looking one up by its tag finds only one.
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | [.id, .draft, .tag_name] | @tsv' >"$RUNNER_TEMP/releases.txt"
+          awk -F '\t' -v tag="$GITHUB_REF_NAME" '$3 == tag { print $1, ($2 == "true" ? "a draft" : "published") }' \
+            "$RUNNER_TEMP/releases.txt" >"$RUNNER_TEMP/same-tag.txt"
+          while read -r id state; do
+            echo "::error::$GITHUB_REF_NAME already has a release, id $id, $state"
+          done <"$RUNNER_TEMP/same-tag.txt"
+          if [ -s "$RUNNER_TEMP/same-tag.txt" ]; then
+            echo "fail  nothing was published. Delete a draft by its id (gh api -X DELETE repos/$GITHUB_REPOSITORY/releases/<id>), then rerun; a published release stays as it is"
+            exit 1
+          fi
+          echo "ok    $GITHUB_REF_NAME has no release yet"
       - name: Publish
         # The release is created as a draft with all three files, then made public and latest, so
         # releases/latest/download/ never serves a release with a file missing. If the second
         # command fails, run it by hand: the draft holds all three files. If the first fails
-        # part-way it can leave a draft, and a rerun then refuses the release that exists: delete
-        # the draft first (gh release delete <tag>, which keeps the tag), then rerun.
+        # part-way it can leave a draft, and the step above then stops a rerun: delete the draft by
+        # the id it names, which keeps the tag, then rerun.
         if: github.event_name == 'push' && github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
