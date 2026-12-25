@@ -12,7 +12,6 @@ import pytest
 import toolkit
 from helpers import NOW
 from pwn_broker import lifecycle, toolhooks, toolindex, toolinstall, toolstate
-from pwn_broker.archive import archive_path
 from pwn_broker.console import FakeConsole
 from pwn_broker.lifecycle import export_box, finish_box, import_box
 from pwn_broker.model import ToolRecord, current_tools

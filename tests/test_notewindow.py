@@ -400,5 +400,5 @@ def test_the_parent_is_the_second_field_after_the_last_bracket(monkeypatch):
 
     for name in ("vim", "my (odd) name", "a ) b", "(my (odd) name)"):
         line = f"42 ({name}) S 7 42 42 0 -1 4194560"
-        monkeypatch.setattr(notewindow.Path, "read_text", lambda self, **kw: line)
+        monkeypatch.setattr(notewindow.Path, "read_text", lambda self, *, line=line, **kw: line)
         assert REAL_PARENT_PID(42) == 7, name

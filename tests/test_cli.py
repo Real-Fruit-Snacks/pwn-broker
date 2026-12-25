@@ -8,7 +8,7 @@ import pytest
 import toolkit
 from conftest import NOW
 from pwn_broker import (
-    __version__, boxes, checks, cli, lifecycle, note, notewindow, privilege, session, setup,
+    __version__, boxes, checks, cli, lifecycle, notewindow, privilege, session, setup,
     toolhooks, toolstate,
 )  # fmt: skip
 from pwn_broker.boxes import BoxError, create_box

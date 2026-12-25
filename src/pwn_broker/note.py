@@ -47,7 +47,7 @@ def title_text(target: Target) -> str:
 def _target_rows(targets: list[Target]) -> list[str]:
     rows = [_fields(t) for t in targets]
     widths = [max(len(row[col]) for row in rows) + 3 for col in range(3)] if rows else []
-    return ["".join(cell.ljust(width) for cell, width in zip(row, widths)) + row[3] for row in rows]
+    return ["".join(cell.ljust(width) for cell, width in zip(row, widths, strict=False)) + row[3] for row in rows]
 
 
 def box_lines(box: Box, targets: list[Target]) -> list[str]:

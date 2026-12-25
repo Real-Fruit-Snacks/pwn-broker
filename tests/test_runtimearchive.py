@@ -13,7 +13,7 @@ import pytest
 from pwn_broker import runtimearchive
 from pwn_broker.filescan import TEMP_PREFIX, TEMP_SUFFIX
 from pwn_broker.runtimearchive import MAX_BYTES, MAX_MEMBERS, check, unpack
-from pwn_broker.toolpkg import ToolError
+from pwn_broker.toolpkg import MAX_DEPTH, ToolError
 
 posix_only = pytest.mark.skipif(sys.platform == "win32", reason="needs symbolic links and modes")
 
@@ -777,7 +777,7 @@ def test_a_target_part_of_255_bytes_passes_and_one_more_is_refused():
 def test_the_longest_targets_through_a_chain_are_resolved_quickly():
     # targets with as many parts as a name may have, followed through a chain of 40 links, for
     # thousands of links: the most work the limits leave a crafted archive to ask for
-    depth = runtimearchive.MAX_DEPTH
+    depth = MAX_DEPTH
     chain = [link(f"python/l{i}", "/".join(["."] * (depth - 1)) + f"/l{i + 1}") for i in range(39)]
     deep = "/".join(["d"] * (depth // 2)) + "/" + "/".join([".."] * (depth // 2))
     started = time.perf_counter()
@@ -856,15 +856,15 @@ def test_a_tar_that_ends_after_its_two_zero_blocks_unpacks(tmp_path):
 
 
 def test_a_name_as_deep_as_a_name_may_be_passes():
-    check([file("/".join(["d"] * runtimearchive.MAX_DEPTH))])
+    check([file("/".join(["d"] * MAX_DEPTH))])
 
 
 def test_a_name_deeper_than_a_name_may_be_is_refused():
-    refused([file("/".join(["d"] * (runtimearchive.MAX_DEPTH + 1)))], "more than 64 parts")
+    refused([file("/".join(["d"] * (MAX_DEPTH + 1)))], "more than 64 parts")
 
 
 def test_a_link_target_deeper_than_a_name_may_be_is_refused():
-    target = "/".join(["d"] * (runtimearchive.MAX_DEPTH + 1))
+    target = "/".join(["d"] * (MAX_DEPTH + 1))
     refused([link("python/l", target)], "more than 64 parts")
 
 
@@ -967,12 +967,12 @@ def test_a_folder_that_is_also_a_member_is_counted_once(monkeypatch):
 
 def test_a_few_members_that_would_make_thousands_of_folders_are_refused():
     # each name makes 63 folders of its own; no limit is patched
-    deep = "/".join(["a"] * (runtimearchive.MAX_DEPTH - 2))
+    deep = "/".join(["a"] * (MAX_DEPTH - 2))
     refused([file(f"p{number}/{deep}/f") for number in range(400)], "files, folders and links")
 
 
 def test_a_member_as_deep_as_a_name_may_be_unpacks(tmp_path):
-    name = "/".join(["d"] * (runtimearchive.MAX_DEPTH - 1)) + "/f"
+    name = "/".join(["d"] * (MAX_DEPTH - 1)) + "/f"
     archive = make_tar(tmp_path / "rt.tar.gz", [file(name, 4)], {name: b"deep"})
     unpack(archive, tmp_path / "rt")
     assert (tmp_path / "rt").joinpath(*name.split("/")).read_bytes() == b"deep"

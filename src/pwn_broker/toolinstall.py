@@ -1008,7 +1008,7 @@ def remove_stray(paths: AppPaths, path: Path) -> None:
         (paths.upload, "an upload folder"),
         (paths.bin, "a launcher"),
     )
-    for root, what in roots:
+    for root, what in roots:  # noqa: B007 (what is read after the loop)
         if root in (path.parent, path.parent.parent):
             break
     else:

@@ -95,7 +95,7 @@ def _copied(console):
 def test_path_shows_what_is_not_text_in_a_folder_name_as_a_question_mark(session):
     # the box folder's name can come from an archive: it must not reach the terminal as it is
     real = session.box.path
-    session.box.path = real.with_name("2026-11-14_htb_x\x1b]0;owned\x07‮y")
+    session.box.path = real.with_name("2026-11-14_htb_x\x1b]0;owned\x07\u202ey")
     out = _term(session)
     dispatch(session, "path lists")
     assert out.getvalue() == str(real.with_name("2026-11-14_htb_x?]0;owned??y") / "lists") + "\n"
@@ -265,7 +265,7 @@ def test_help_lists_the_one_word_commands_then_each_family(session):
     groups = _groups(session.console.events)
     assert groups[0] == ONE_WORD
     assert [group[0].split()[0] for group in groups[1:]] == FAMILIES
-    for first, group in zip(FAMILIES, groups[1:]):
+    for first, group in zip(FAMILIES, groups[1:], strict=True):
         assert group == sorted(n for n in COMMANDS if n.split()[0] == first)
     # host is a command of its own and the head of its family
     assert groups[3][:2] == ["host", "host add"]

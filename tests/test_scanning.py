@@ -3,7 +3,7 @@ import os
 import signal
 import sys
 import time
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -11,7 +11,7 @@ import pytest
 from helpers import NOW
 from pwn_broker import config, scanning
 from pwn_broker.console import FakeConsole
-from pwn_broker.scanning import Marker, ScanError
+from pwn_broker.scanning import ScanError
 from pwn_broker.shell import cmd_scan
 from pwn_broker.shell.commands import dispatch
 from pwn_broker.store import write_toml

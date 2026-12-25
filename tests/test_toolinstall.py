@@ -767,7 +767,7 @@ def test_venv_and_pip_run_in_the_tool_folder_with_none_of_the_callers_settings(
     fake = FakeRun()
     do_install(paths, box, entry, zip_path, tmp_path, run=fake, **kw)
     folder = paths.tools / "kerbrute" / "1.0.3-1"
-    made = list(zip(fake.calls, fake.kwargs))
+    made = list(zip(fake.calls, fake.kwargs, strict=True))
     steps = [["-c", PY_VERSION]] if schema == 1 else []  # Kali's own Python is asked its version
     assert [call[2:4] for call, _kw in made] == [*steps, ["-m", "venv"], ["-m", "pip"]]
     for call, kwargs in made:

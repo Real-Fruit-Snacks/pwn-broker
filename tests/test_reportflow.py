@@ -9,7 +9,6 @@ import pytest
 from helpers import NOW
 from pwn_broker import reportflow
 from pwn_broker.config import Settings
-from pwn_broker.console import FakeConsole
 from pwn_broker.model import ToolRecord
 
 # stand-ins for the installed pwn-report: what each does with `build <archive> -o <folder>`

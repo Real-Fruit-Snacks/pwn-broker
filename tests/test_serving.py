@@ -731,7 +731,7 @@ def test_received_name_takes_one_plain_name_under_the_secret(name):
 
 @pytest.mark.parametrize(
     "path",
-    [f"/{SECRET}/", f"/{SECRET}", "/loot.zip", f"/wrong/loot.zip", f"/{SECRET}/a/b.zip", f"/{SECRET}/.bashrc",
+    [f"/{SECRET}/", f"/{SECRET}", "/loot.zip", "/wrong/loot.zip", f"/{SECRET}/a/b.zip", f"/{SECRET}/.bashrc",
      f"/{SECRET}/..", f"/{SECRET}/%2e%2e", f"/{SECRET}/a%5cb", f"/{SECRET}/a%0ab", f"/{SECRET}/a%00b",
      f"/{SECRET}/" + "x" * 201],
 )

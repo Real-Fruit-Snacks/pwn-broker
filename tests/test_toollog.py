@@ -91,7 +91,7 @@ def test_a_box_name_cannot_break_the_columns_or_reach_the_terminal(paths, box):
 
 def test_a_box_name_cannot_reorder_how_the_line_shows(paths, box):
     # a right-to-left override and a zero-width space are format characters, not controls
-    box.name = "for‮est​x"
+    box.name = "for\u202eest\u200bx"
     append(paths, box)
     [line] = read(paths).splitlines()
     assert line.split("  ")[2] == "for?est?x (2026-11-14_htb_forest)"

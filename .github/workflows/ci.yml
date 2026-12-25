@@ -13,6 +13,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  lint:
+    # ruff with the rules in pyproject.toml, which look for faults, not style. Its version is
+    # fixed, so a new release's rules cannot fail a push that changed nothing.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: ruff
+        run: |
+          python -m pip install --quiet ruff==0.17.8
+          ruff check .
+
   test:
     # The whole suite on Linux. Windows skips 15 tests (symlinks, named pipes, file modes,
     # ownership, backslash file names, the installer); here they run. vim is installed because

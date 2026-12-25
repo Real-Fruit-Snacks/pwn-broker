@@ -850,7 +850,7 @@ def test_every_command_runs_isolated_with_a_clean_environment(kit, monkeypatch):
     kit.build()
     calls = kit.tools.calls
     assert [c[2:4] for c in calls] == [["-m", "venv"], ["-m", "pip"], ["-m", "hatchling"], ["-m", "pip"]]
-    for cmd, env in zip(calls, kit.tools.envs):
+    for cmd, env in zip(calls, kit.tools.envs, strict=True):
         assert cmd[1] == "-I"
         assert env["PIP_CONFIG_FILE"] == os.devnull
         assert [k for k in env if k.upper().startswith(("PYTHON", "PIP_"))] == ["PIP_CONFIG_FILE"]
