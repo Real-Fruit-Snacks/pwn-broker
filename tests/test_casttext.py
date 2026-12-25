@@ -209,7 +209,7 @@ def test_a_narrower_window_takes_a_wrapped_line_whole():
 
 
 def test_zero_width_characters_do_not_cut_the_line():
-    events = [(0, "o", "abc​def ghi\r\n"), (0, "o", "x️yz\r\n"), (0, "o", "a\x01b\r\n")]
+    events = [(0, "o", "abc\u200bdef ghi\r\n"), (0, "o", "x️yz\r\n"), (0, "o", "a\x01b\r\n")]
     assert render(events) == ["14:32:07  abcdef ghi", "14:32:07  xyz", "14:32:07  ab"]
 
 
@@ -1021,7 +1021,7 @@ def test_a_scroll_inside_a_region_ends_the_wrap_into_the_row_below_it(scroll):
 def test_the_last_flush_is_timed_too(tmp_path, monkeypatch):
     # past the deadline by the end of the events, the screen is not read at all
     # an event of a kind the text copy does not draw: no screen call reads the clock before the end
-    now = ticking(monkeypatch, step=5)
+    ticking(monkeypatch, step=5)
     monkeypatch.setattr(casttext, "RENDER_SECONDS", 3)
     monkeypatch.setattr(casttext, "RENDER_SECONDS_PER_MB", 0)
     path = write_cast(tmp_path / "recordings" / "2026-11-14_1432.cast", [(0, "m", "a marker")])

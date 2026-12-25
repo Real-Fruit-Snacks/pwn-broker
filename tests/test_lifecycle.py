@@ -947,7 +947,6 @@ def test_finish_keeps_the_folder_when_the_note_cannot_be_read_after_the_archive(
     answers(session, "y", "y")
     note = session.box.path / "notes.md"
     write_new_note(session.paths, session.box, session.targets)
-    archived = note.read_text()
     console = session.console
     ask = console.confirm
 

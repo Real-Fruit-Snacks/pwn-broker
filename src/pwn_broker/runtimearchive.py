@@ -16,7 +16,7 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from pwn_broker.filescan import TEMP_PREFIX, TEMP_SUFFIX
-from pwn_broker.toolpkg import MAX_DEPTH, MAX_PART_BYTES, MAX_PATH_BYTES, ToolError, make_folders
+from pwn_broker.toolpkg import ToolError, make_folders
 from pwn_broker.toolpkg import bad_characters as _bad_characters
 from pwn_broker.toolpkg import shown as _shown
 from pwn_broker.toolpkg import too_long as _too_long

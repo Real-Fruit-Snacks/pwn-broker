@@ -790,7 +790,7 @@ def _check_entries(infos: list[zipfile.ZipInfo]) -> dict[str, zipfile.ZipInfo]:
         seen[bare] = info
     folders: set[str] = set()
     made = len(seen)
-    for bare, info in seen.items():
+    for bare in seen:
         # a file cannot also be a folder another entry lives in
         parent = bare.rpartition("/")[0]
         while parent and parent not in folders:

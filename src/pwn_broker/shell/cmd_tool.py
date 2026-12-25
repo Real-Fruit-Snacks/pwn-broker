@@ -271,8 +271,8 @@ def _backend_command(session: Session, commands: list[str]) -> str | None:
     # A pwn-shop launcher and a Kali executable both make a backend available to the tool.
     folders = [str(session.paths.bin), _outside_bin(session)]
     search = os.pathsep.join(folder for folder in folders if folder)
-    for command in commands:
-        found = _lookup(command, path=search)
+    for name in commands:
+        found = _lookup(name, path=search)
         if found:
             return found
     return None

@@ -385,7 +385,7 @@ def test_a_top_folder_named_as_a_box_s_folder_is_taken(tmp_path, top):
 
 @pytest.mark.parametrize(
     "top",
-    ["Forest", "a b", "x\x1b[2Jy", "x\ny", "x\ty", "-rf", "_x", "a;b", "$(id)", "a'b", "café", "x‮y", "x\udcff",
+    ["Forest", "a b", "x\x1b[2Jy", "x\ny", "x\ty", "-rf", "_x", "a;b", "$(id)", "a'b", "café", "x\u202ey", "x\udcff",
      "a" * 256],
 )
 def test_a_top_folder_not_named_as_a_box_s_folder_is_refused(tmp_path, top):
