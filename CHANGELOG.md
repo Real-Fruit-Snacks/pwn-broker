@@ -6,6 +6,8 @@ Changed: `pwn-broker --version` and `--help` answer before the rest of the app i
 
 Changed: the random part of a `serve` URL no longer stands on the server's command line, which every user of the machine can read. The server gets it on its standard input.
 
+Added: the release file and `install.sh` carry an attestation, signed by GitHub, that this repository's `release` workflow made them. `gh attestation verify <file> --repo Real-Fruit-Snacks/pwn-broker` checks one; the guide says how. The installer itself checks what it did before.
+
 ## v0.1.17
 
 Fixed: a new recording could take a name a link to nothing already held. The name was checked with `exists()`, which says no for a link whose target is gone, so asciinema would have written through the link, and the text copy beside it would have been refused. A name held by anything at all, a broken link included, now moves the recording on to `-2`.

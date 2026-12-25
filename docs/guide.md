@@ -50,7 +50,18 @@ A release is one file, `pwn-broker-<version>-linux-x86_64.tar.gz`, about 47 MB. 
 
 ### What is trusted
 
-The release file. Downloaded, it is checked against `SHA256SUMS.txt` before anything is installed. `SHA256SUMS.txt` comes from the same release, so that catches a corrupted download; it does not prove who published the release. With `--from` the installer prints the file's SHA-256 (`ok    release file <name>, SHA-256 <hex>`) for you to compare with the release page. The wheels are checked by `pip` against `wheels.lock`, with no index, wheels only and every hash required. asciinema is checked by `setup` against the pin in the app. The Python inside the file is not checked again; it was checked against `release/pins.toml` when the release was built.
+The release file. Downloaded, it is checked against `SHA256SUMS.txt` before anything is installed. `SHA256SUMS.txt` comes from the same release, so that catches a corrupted download; it does not prove who published the release ([check who built a release](#check-who-built-a-release)). With `--from` the installer prints the file's SHA-256 (`ok    release file <name>, SHA-256 <hex>`) for you to compare with the release page. The wheels are checked by `pip` against `wheels.lock`, with no index, wheels only and every hash required. asciinema is checked by `setup` against the pin in the app. The Python inside the file is not checked again; it was checked against `release/pins.toml` when the release was built.
+
+### Check who built a release
+
+From v0.1.18, GitHub signs a statement that the release file and `install.sh` were made by this repository's `release` workflow, and keeps it apart from the release. With [GitHub's `gh`](https://cli.github.com/), signed in, check a file you downloaded before you run it:
+
+```sh
+gh attestation verify install.sh --repo Real-Fruit-Snacks/pwn-broker
+gh attestation verify pwn-broker-<version>-linux-x86_64.tar.gz --repo Real-Fruit-Snacks/pwn-broker
+```
+
+It exits with an error if the file is not the one the workflow built, or has no statement, as every release before v0.1.18. The installer does not do this itself, because it needs `gh` and an account. Then install the file you checked, with `sh install.sh --from <file>`.
 
 ### What reaches out, and to where
 
