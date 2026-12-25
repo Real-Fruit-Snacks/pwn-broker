@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.18 (unreleased)
+
+Changed: `pwn-broker --version` and `--help` answer before the rest of the app is imported, and `record` no longer imports what only a question needs, so all three start sooner. What they print is the same.
+
 ## v0.1.17
 
 Fixed: a new recording could take a name a link to nothing already held. The name was checked with `exists()`, which says no for a link whose target is gone, so asciinema would have written through the link, and the text copy beside it would have been refused. A name held by anything at all, a broken link included, now moves the recording on to `-2`.

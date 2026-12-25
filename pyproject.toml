@@ -40,7 +40,7 @@ Issues = "https://github.com/Real-Fruit-Snacks/pwn-broker/issues"
 Changelog = "https://github.com/Real-Fruit-Snacks/pwn-broker/blob/main/CHANGELOG.md"
 
 [project.scripts]
-pwn-broker = "pwn_broker.cli:main"
+pwn-broker = "pwn_broker.entry:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pwn_broker"]

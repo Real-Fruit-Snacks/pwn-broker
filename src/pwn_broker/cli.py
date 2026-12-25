@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
-from pwn_broker import __version__, boxes, checks, config, lifecycle, note, notewindow, privilege
+from pwn_broker import __version__, boxes, checks, config, entry, lifecycle, note, notewindow, privilege
 from pwn_broker import hostflow, hosts, kalihooks, questions, recorder, session as sessions, setup
 from pwn_broker import private, targetflow, toolhooks, vpn
 from pwn_broker.boxes import BoxError
@@ -26,12 +26,6 @@ REPORT_QUESTION = "install the report tool in this box and every new box?"
 # what a failed install raises; anything else is a bug, reported the same way
 _INSTALL_ERRORS = (ToolError, BoxError, StoreError, ValueError, OSError)
 SUBCOMMANDS = ("new", "import", "resume")
-HELP = (
-    "pwn-broker                 open the menu, or the box you are inside",
-    "pwn-broker new             start a new box",
-    "pwn-broker import <file>   unpack an exported box",
-    "pwn-broker resume [name]   reopen an active box",
-)
 
 
 @dataclass
@@ -339,11 +333,9 @@ def _asciinema(env: Env) -> int:
 
 def _usage(env: Env, argv: list[str]) -> int | None:
     console = env.console
-    if argv == ["--version"]:
-        console.raw(f"pwn-broker {__version__}")
-        return 0
-    if argv in (["--help"], ["-h"]):
-        for line in HELP:
+    lines = entry.answer(argv)
+    if lines is not None:
+        for line in lines:
             console.raw(line)
         return 0
     if argv[:1] == ["setup"]:

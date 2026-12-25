@@ -1,3 +1,3 @@
-from pwn_broker.cli import main
+from pwn_broker.entry import main
 
 raise SystemExit(main())
