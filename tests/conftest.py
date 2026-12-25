@@ -93,6 +93,7 @@ class System:
         self.interfaces_found: dict[str, list[str]] = {}
         self.killed: list[tuple[int, int]] = []
         self.spawned: list[list[str]] = []
+        self.serve_secrets: list[str] = []
 
     @property
     def hosts_path(self):
@@ -155,10 +156,11 @@ class System:
         self.cmdlines[pid] = list(argv)
         return pid
 
-    def serve_spawn(self, argv, fd, log):
+    def serve_spawn(self, argv, fd, log, secret):
         # stands in for the server: a process that is alive, has a start time and the server's
         # command line, has written its line that it is answering, and never answers
         self.spawned.append(list(argv))
+        self.serve_secrets.append(secret)
         pid = 40000 + len(self.spawned)
         self.processes[pid] = (f"start-{pid}", "python3")
         self.cmdlines[pid] = list(argv)

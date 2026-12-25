@@ -1,6 +1,7 @@
 import os
 import signal
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -390,6 +391,8 @@ def test_serve_starts_on_the_tunnel_and_says_how_many_files_without_listing_them
     assert folder.is_dir()
     [argv] = tunnel.spawned
     assert serving.MODULE in argv and str(folder) in argv and str(session.paths.upload) in argv
+    # every user of the machine can read a command line, so the secret goes another way
+    assert not any(SECRET in part for part in argv) and tunnel.serve_secrets == [SECRET]
     assert lines(session, "fail") == []
     assert lines(session, "ok") == [f"serving dc01's upload folder and the tools' files on http://127.0.0.1:{port}/{SECRET}/"]
     assert lines(session, "detail") == []
@@ -677,6 +680,8 @@ def test_the_real_server_serves_both_folders_logs_and_stops(session, served, mon
         for path in ("/", f"{s}", f"{s}/", f"{s}/sub/", f"{s}/sub", f"{s}/ligolo-ng/", "/?C=M;O=D"):
             assert fetch("127.0.0.1", port, path) == (404, b"not found\n"), path
         assert serving.ours(session.paths) == marker
+        assert not any(marker.secret in part for part in serving.process_cmdline(marker.pid))
+        assert os.readlink(f"/proc/{marker.pid}/fd/0") == os.devnull
     finally:
         serving.stop(session.paths)
     assert serving.ours(session.paths) is None
@@ -687,6 +692,18 @@ def test_the_real_server_serves_both_folders_logs_and_stops(session, served, mon
     with pytest.raises(OSError):
         with socket.create_connection(("127.0.0.1", port), timeout=1):
             pass
+
+
+def test_the_server_reads_its_secret_from_standard_input_and_then_lets_go_of_it():
+    code = (
+        "from pwn_broker import serving; import sys; "
+        "print(repr(serving._given_secret()), repr(sys.stdin.buffer.raw.read(1)))"
+    )
+    argv = [sys.executable, "-c", code]
+    done = subprocess.run(argv, input=f"{SECRET}\nmore\n", capture_output=True, text=True, timeout=60)
+    assert done.stdout.split() == [repr(SECRET), "b''"], done.stderr
+    done = subprocess.run(argv, input="", capture_output=True, text=True, timeout=60)
+    assert done.returncode == 1 and done.stderr.strip() == "the server was given no secret"
 
 
 @posix_only
