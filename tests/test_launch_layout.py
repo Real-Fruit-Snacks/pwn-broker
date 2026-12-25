@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 import toolkit
-from pwn_broker import __version__, checks, cli, lifecycle, notewindow, privilege, toolhooks
+from pwn_broker import __version__, checks, cli, entry, lifecycle, notewindow, privilege, toolhooks
 from pwn_broker.checks import CheckResult
 from pwn_broker.cli import start
 from pwn_broker.console import FakeConsole, TermConsole
@@ -262,7 +262,7 @@ def test_help_and_version_are_flush_left_and_byte_for_byte(env, monkeypatch):
     assert out.getvalue() == f"pwn-broker {__version__}\n"
     env.console, out = term(monkeypatch)
     assert start(env, ["--help"]) == 0
-    assert out.getvalue() == "".join(f"{line}\n" for line in cli.HELP)
+    assert out.getvalue() == "".join(f"{line}\n" for line in entry.HELP)
     assert all(not line.startswith(" ") for line in out.getvalue().splitlines())
 
 

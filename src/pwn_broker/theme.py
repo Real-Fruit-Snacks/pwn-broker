@@ -1,6 +1,10 @@
-from collections.abc import Mapping
+from __future__ import annotations
 
-from prompt_toolkit.styles import Style
+from collections.abc import Mapping
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from prompt_toolkit.styles import Style
 
 EMBER = "#FF9254"
 TEXT = "#F2F4F8"
@@ -16,6 +20,9 @@ def color_enabled(env: Mapping[str, str]) -> bool:
 
 
 def prompt_style() -> Style:
+    # prompt_toolkit takes longer to import than the rest of the app: only once something is asked
+    from prompt_toolkit.styles import Style
+
     return Style.from_dict(
         {
             "prompt": f"{EMBER} bold",
