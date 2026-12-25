@@ -45,5 +45,15 @@ pwn-broker = "pwn_broker.entry:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/pwn_broker"]
 
+[tool.hatch.build.targets.sdist]
+# the page's artwork, fonts and icons: no build and no test reads them
+exclude = [
+    "/docs/assets",
+    "/docs/fonts",
+    "/docs/*.png",
+    "/docs/*.ico",
+    "/docs/*.svg",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
