@@ -125,7 +125,7 @@ See [tested.md](tested.md) for the full record.
 - The app's Python and its OpenSSL are as new as the release, not as Kali; a fix to them reaches you only in a new release. They take about 100 MB more on disk.
 - Close pwn-broker before you upgrade. The installer replaces `app/` and `python/` under a running prompt, and does not check.
 - On a terminal that hosts all its windows in one process, such as gnome-terminal, `finish` closes the note's vim but cannot close its window.
-- Nothing is signed. `SHA256SUMS.txt` and the tool index verify download integrity, not publisher identity.
+- The installer checks no signature. `SHA256SUMS.txt` and the tool index verify download integrity, not publisher identity. From v0.1.18 you can check the release file and `install.sh` yourself, with `gh attestation verify`: see [guide.md#check-who-built-a-release](guide.md#check-who-built-a-release).
 - A password typed on a command line in a recorded window is in the recording and the archive. One typed at a hidden prompt is not.
 - `quit` leaves the box's `/etc/hosts` lines in place; only `finish` removes them.
 - `finish` refuses while a window is recording for the box or one of its tools is running. Exit those first.

@@ -344,7 +344,7 @@ GetNPUsers.py htb.local/<span class="ph">&lt;DomainUser&gt;</span> -no-pass -dc-
         <li>The app's Python and its OpenSSL are as new as the release, not as Kali; a fix to them reaches you only in a new release. They take about 100 MB more on disk.</li>
         <li>Close pwn-broker before you upgrade. The installer replaces <code>app/</code> and <code>python/</code> under a running prompt, and does not check.</li>
         <li>On a terminal that hosts all its windows in one process, such as gnome-terminal, <code>finish</code> closes the note's vim but cannot close its window.</li>
-        <li>Nothing is signed. <code>SHA256SUMS.txt</code> comes from the same release as the file it checks, and the tool index every zip is checked against is not signed either: the checks catch a corrupted download or a swapped zip, not who published them.</li>
+        <li>The installer checks no signature. <code>SHA256SUMS.txt</code> comes from the same release as the file it checks, and the tool index every zip is checked against is not signed: the checks catch a corrupted download or a swapped zip, not who published them. From v0.1.18, <code>gh attestation verify</code> shows which workflow run built the release file and <code>install.sh</code>; the guide says how.</li>
         <li>A password typed on a command line in a recorded window is in the recording and the archive. One typed at a hidden prompt is not.</li>
         <li><code>quit</code> leaves the box's <code>/etc/hosts</code> lines in place; only <code>finish</code> removes them.</li>
         <li><code>finish</code> refuses while a window is recording for the box or one of its tools is running. Exit those first.</li>

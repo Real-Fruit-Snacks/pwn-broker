@@ -19,7 +19,8 @@ name: release
 # output. install.sh and the notes are set aside with the release file before anything unpinned
 # runs (apt, pytest), with their SHA-256 recorded too, and the publish job refuses any of the
 # three that does not have its recorded SHA-256. The publish job has write access and runs none
-# of the repository's code.
+# of the repository's code. Before it publishes, it has GitHub sign a statement that this workflow
+# made the release file and install.sh.
 #
 # Run by hand (workflow_dispatch), whatever ref it is started from, it is a dry run: the version
 # is taken from pyproject.toml, both jobs run every step, and only the step that publishes is
@@ -229,10 +230,13 @@ jobs:
 
   publish:
     # Runs on a dry run too, so every check below runs; only the Publish step needs a tag push.
+    # id-token and attestations are for the attestation alone.
     needs: build
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -297,6 +301,16 @@ jobs:
             exit 1
           fi
           echo "ok    $GITHUB_REF_NAME has no release yet"
+      - name: Attest the release file and install.sh
+        # a signed statement that this workflow, at this commit, made these two files, kept by
+        # GitHub: `gh attestation verify` finds it by a file's SHA-256. Made before the release, so
+        # no published file is without one.
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            ${{ runner.temp }}/release-files/pwn-broker-${{ needs.build.outputs.version }}-linux-x86_64.tar.gz
+            ${{ runner.temp }}/release-files/install.sh
       - name: Publish
         # The release is created as a draft with all three files, then made public and latest, so
         # releases/latest/download/ never serves a release with a file missing. If the second
