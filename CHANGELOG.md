@@ -1,12 +1,14 @@
 # Changelog
 
-## v0.1.18 (unreleased)
+## v0.1.18
 
 Changed: `pwn-broker --version` and `--help` answer before the rest of the app is imported, and `record` no longer imports what only a question needs, so all three start sooner. What they print is the same.
 
 Changed: the random part of a `serve` URL no longer stands on the server's command line, which every user of the machine can read. The server gets it on its standard input.
 
 Added: the release file and `install.sh` carry an attestation, signed by GitHub, that this repository's `release` workflow made them. `gh attestation verify <file> --repo Real-Fruit-Snacks/pwn-broker` checks one; the guide says how. The installer itself checks what it did before.
+
+Changed: the Kali job installs pwn-shop's `report` 0.1.3 build 1.
 
 ## v0.1.17
 
