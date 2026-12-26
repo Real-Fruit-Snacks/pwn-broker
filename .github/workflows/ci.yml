@@ -285,7 +285,8 @@ jobs:
     # The image is not pinned on purpose: the job is there to notice when Kali changes under the
     # app, as it did when Kali moved to Python 3.14.
     needs: [release-file, changes]
-    if: needs.changes.outputs.kali == 'true'
+    # not == 'true': without an answer the job runs
+    if: needs.changes.outputs.kali != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

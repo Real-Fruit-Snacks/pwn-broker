@@ -12,8 +12,9 @@ import os
 import subprocess
 import sys
 
-# what neither the release file nor the cycle is made from. The tests count, because the job runs
-# the suite on Kali's own Python, and LICENSE does, because the release file carries it.
+# what the installed app and the cycle do not use. Of these files the release file holds only the
+# README's text, in the wheel's metadata. The tests count, because the job runs the suite on Kali's
+# own Python, and LICENSE does, because the release file carries it.
 LEFT_OUT_FOLDERS = ("docs/", ".github/ISSUE_TEMPLATE/")
 LEFT_OUT_FILES = {
     ".github/pull_request_template.md",
