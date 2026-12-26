@@ -4,6 +4,7 @@ import importlib.util
 import os
 import shutil
 import subprocess
+import textwrap
 from pathlib import Path
 
 import pytest
@@ -124,11 +125,21 @@ def test_the_workflow_runs_the_job_unless_the_answer_is_no():
     changes, kali = text.split("\n  changes:\n")[1].split("\n  kali:\n")
     # the script writes kali=..., the step is named decide, and the job hands that on
     assert "      kali: ${{ steps.decide.outputs.kali }}\n" in changes
-    step = changes.split("        id: decide\n")[1]
-    assert 'python .github/scripts/kali-needed.py "$base"' in step
-    # only a push whose whole run passed is a commit the job is known to be right for
-    assert "/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" in step
-    assert "base=\"$(git rev-parse 'HEAD^1')\"" in step
+    # Every line, because each picks the commit to compare with, and a later one than the commit
+    # that passed would skip the job: only a push whose whole run passed is known to be right.
+    assert textwrap.dedent(changes.split("        run: |\n")[1]).strip() == textwrap.dedent("""
+        case "$EVENT" in
+          pull_request)
+            base="$(git rev-parse 'HEAD^1')" ;;
+          push)
+            base="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" \\
+              --jq '.workflow_runs[0].head_sha // empty')" ;;
+          *)
+            base="" ;;
+        esac
+        python .github/scripts/kali-needed.py "$base"
+    """).strip()
+    assert "        id: decide\n" in changes and "          EVENT: ${{ github.event_name }}\n" in changes
     job = kali.split("    steps:\n")[0]
     assert "    needs: [release-file, changes]\n" in job
     # a name that is misspelt here or above gives an empty answer, and that must not skip the job
