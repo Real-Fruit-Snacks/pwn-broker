@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # by hand: every job, whatever changed since the last run
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -229,6 +231,41 @@ jobs:
           name: release-file
           path: one/
 
+  changes:
+    # Whether this run needs the kali job below: a change to the documentation alone does not. A
+    # push is compared with the last commit whose push run passed, so what a cancelled or failed
+    # run left untested still counts; a pull request with the branch it would be merged into. A
+    # run started by hand has nothing to compare with, and kali-needed.py answers yes to that.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      kali: ${{ steps.decide.outputs.kali }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Compare with the last run that passed
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          case "$EVENT" in
+            pull_request)
+              base="$(git rev-parse 'HEAD^1')" ;;
+            push)
+              base="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" \
+                --jq '.workflow_runs[0].head_sha // empty')" ;;
+            *)
+              base="" ;;
+          esac
+          python .github/scripts/kali-needed.py "$base"
+
   kali:
     # One whole box in the official Kali image, as root, with the real programs: the installer,
     # /etc/hosts, a ping, the pinned asciinema under Kali's zsh settings, OpenVPN bringing up
@@ -239,7 +276,7 @@ jobs:
     # install shows that it has only loopback and nothing resolves or answers before it installs the release-file job's
     # file with install.sh --from and checks that the app runs on its bundled Python; then the
     # network is connected again and cycle runs the unit suite and the box, the box on the app's
-    # bundled Python. So every push shows that an install reaches nothing. --init gives the
+    # bundled Python. So every push that changes the app shows that an install reaches nothing. --init gives the
     # container a PID 1 that reaps orphaned processes, as a real system's does, so a stopped
     # daemon does not linger as a zombie. prepare downloads the pinned upstream Python build for
     # the test runtime package and checks its size and SHA-256; a Python test tool is installed
@@ -247,7 +284,8 @@ jobs:
     # report finish builds beside the archive. The evidence folder is uploaded whatever the result.
     # The image is not pinned on purpose: the job is there to notice when Kali changes under the
     # app, as it did when Kali moved to Python 3.14.
-    needs: release-file
+    needs: [release-file, changes]
+    if: needs.changes.outputs.kali == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
