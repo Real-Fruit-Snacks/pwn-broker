@@ -31,14 +31,14 @@ Use [pwn-term](https://real-fruit-snacks.github.io/pwn-term/#downloads) as a sep
 - [Project Page (pwn handbook)](https://real-fruit-snacks.github.io/pwn-broker/)
 - [Walkthrough, Features, Configuration & Known Issues](docs/USAGE.md)
 - [Full Command Guide](docs/guide.md) · [Tested Record & Limits](docs/tested.md)
-- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](https://github.com/Real-Fruit-Snacks/pwn-broker/security/policy)
 - [Issues](https://github.com/Real-Fruit-Snacks/pwn-broker/issues): questions and bug reports
 
 ## Reporting an issue
 
 Keep personal details and private system names out of public reports.
 Check screenshots for account details before sharing them.
-Use the [security policy](SECURITY.md) for sensitive reports.
+Use the [security policy](https://github.com/Real-Fruit-Snacks/pwn-broker/security/policy) for sensitive reports.
 
 For layout problems, include the operating system, browser and display scale.
 A screenshot with sample data is usually enough.
