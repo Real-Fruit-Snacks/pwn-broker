@@ -46,7 +46,7 @@ pwn-broker = "pwn_broker.entry:main"
 packages = ["src/pwn_broker"]
 
 [tool.hatch.build.targets.sdist]
-# the page's artwork, fonts and icons: no build and no test reads them
+# the page's artwork, fonts and icons: no build and no test needs them
 exclude = [
     "/docs/assets",
     "/docs/fonts",

@@ -15,6 +15,8 @@ Use the [RFS brand manual](https://real-fruit-snacks.github.io/rfs-brand/) and t
 
 Use Steel for the guide icons and Beacon Orange for the current project. Keep the underline visible in both themes so the active link does not depend on color alone.
 
+`rfs.css` and `rfs-components.css` are byte for byte the ones in rfs-brand v3.3.2, `brand/tokens/`. Change the kit in rfs-brand and copy it here, never the other way round. The page loads each stylesheet and script with the first 12 digits of its SHA-256 as `?v=`, so a browser never mixes an old file with a new page: change that value with the file.
+
 ## Artwork and maintenance
 
 Use the project’s own icon and cover illustration. Keep the title and actions in HTML. Serve Big Shoulders Stencil, Albert Sans and Azeret Mono locally with their licenses.
