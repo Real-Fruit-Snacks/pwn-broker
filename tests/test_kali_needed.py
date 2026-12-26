@@ -103,3 +103,33 @@ def test_the_answer_goes_to_the_jobs_output(script, checkout, tmp_path, monkeypa
     assert script.main([base]) == 0
     assert (tmp_path / "output.txt").read_text(encoding="utf-8") == f"kali={answer}\n"
     assert capsys.readouterr().out.startswith("ok    the kali job is ")
+
+
+def test_a_merge_and_a_deleted_file_count(script, checkout):
+    folder, base = checkout
+    main = git(folder, "branch", "--show-current")
+    git(folder, "switch", "-q", "-c", "work")
+    git(folder, "rm", "-q", "src/pwn_broker/cli.py")
+    git(folder, "commit", "-q", "-m", "x")
+    git(folder, "switch", "-q", main)
+    commit(folder, "README.md")
+    git(folder, "merge", "-q", "--no-ff", "-m", "x", "work")
+    assert script.decide(base) == (True, f"src/pwn_broker/cli.py changed since {base[:12]}")
+    # a pull request's run compares its merge commit with the first parent, the branch it goes to
+    assert script.decide(git(folder, "rev-parse", "HEAD^1"))[0] is True
+
+
+def test_the_workflow_runs_the_job_unless_the_answer_is_no():
+    text = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    changes, kali = text.split("\n  changes:\n")[1].split("\n  kali:\n")
+    # the script writes kali=..., the step is named decide, and the job hands that on
+    assert "      kali: ${{ steps.decide.outputs.kali }}\n" in changes
+    step = changes.split("        id: decide\n")[1]
+    assert 'python .github/scripts/kali-needed.py "$base"' in step
+    # only a push whose whole run passed is a commit the job is known to be right for
+    assert "/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" in step
+    assert "base=\"$(git rev-parse 'HEAD^1')\"" in step
+    job = kali.split("    steps:\n")[0]
+    assert "    needs: [release-file, changes]\n" in job
+    # a name that is misspelt here or above gives an empty answer, and that must not skip the job
+    assert "    if: needs.changes.outputs.kali != 'false'\n" in job
